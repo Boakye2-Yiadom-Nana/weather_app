@@ -1,0 +1,32 @@
+<h1>Simple Weather App</h1>
+
+<div class="weather-form">
+  <%= form_with url: root_path, method: :get, local: true do |f| %>
+    <div class="form-group">
+      <%= f.label :q, "Enter City Name:" %>
+      <%= f.text_field :q, value: params[:q], placeholder: "e.g. Accra" %>
+      <%= f.submit "Get Weather" %>
+    </div>
+  <% end %>
+</div>
+
+<div class="weather-result">
+  <% if @error %>
+    <p class="error"><strong><%= @error %></strong></p>
+
+  <% elsif @weather %>
+    <div class="weather-card">
+      <h2><%= @weather[:name] %>, <%= @weather[:sys][:country] %></h2>
+      <p><strong>Temperature:</strong> <%= @weather[:main][:temp] %>°C</p>
+      <p><strong>Feels like:</strong> <%= @weather[:main][:feels_like] %>°C</p>
+      <p><strong>Condition:</strong> <%= @weather[:weather][0][:description].capitalize %></p>
+      <p><strong>Humidity:</strong> <%= @weather[:main][:humidity] %>%</p>
+      <p><strong>Wind Speed:</strong> <%= @weather[:wind][:speed] %> m/s</p>
+    </div>
+
+  <% else %>
+    <p class="instruction">
+      Enter a city name above and click "Get Weather" to see the current weather.
+    </p>
+  <% end %>
+</div>
